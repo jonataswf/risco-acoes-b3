@@ -1,0 +1,328 @@
+{
+  "melhor_modelo": "Random Forest",
+  "features": [
+    "div_liq_ebit",
+    "liq_corrente",
+    "roe",
+    "roic",
+    "margem_liquida",
+    "margem_ebit",
+    "pl",
+    "pvp",
+    "dy",
+    "roa",
+    "liq_media_diaria"
+  ],
+  "classes": [
+    "Baixo",
+    "Medio",
+    "Alto"
+  ],
+  "n_acoes_csv": 616,
+  "n_rotulaveis": 522,
+  "distribuicao": {
+    "Medio": 237,
+    "Baixo": 180,
+    "Alto": 105
+  },
+  "protocolo_avaliacao": "validacao cruzada estratificada k=10; imputacao e winsorizacao ajustadas so no treino de cada particao",
+  "hiperparametros": {
+    "random_forest": {
+      "n_estimators": 300,
+      "max_depth": 8,
+      "min_samples_leaf": 1,
+      "max_features": null
+    },
+    "svm": {
+      "C": 100.0,
+      "kernel": "rbf",
+      "gamma": 0.01,
+      "escala": "quantis"
+    },
+    "knn": {
+      "n_neighbors": 15,
+      "weights": "distance",
+      "escala": "quantis"
+    }
+  },
+  "metricas_cv": {
+    "Random Forest": {
+      "accuracy": [
+        0.9521,
+        0.0285
+      ],
+      "precision_macro": [
+        0.9523,
+        0.0322
+      ],
+      "recall_macro": [
+        0.953,
+        0.0252
+      ],
+      "f1_macro": [
+        0.9508,
+        0.028
+      ]
+    },
+    "SVM": {
+      "accuracy": [
+        0.8775,
+        0.0309
+      ],
+      "precision_macro": [
+        0.8772,
+        0.0374
+      ],
+      "recall_macro": [
+        0.8849,
+        0.0216
+      ],
+      "f1_macro": [
+        0.8763,
+        0.0272
+      ]
+    },
+    "KNN": {
+      "accuracy": [
+        0.841,
+        0.0475
+      ],
+      "precision_macro": [
+        0.8451,
+        0.0478
+      ],
+      "recall_macro": [
+        0.8427,
+        0.0418
+      ],
+      "f1_macro": [
+        0.8404,
+        0.0445
+      ]
+    }
+  },
+  "matriz_confusao": {
+    "labels": [
+      "Baixo",
+      "Medio",
+      "Alto"
+    ],
+    "matriz": [
+      [
+        171,
+        9,
+        0
+      ],
+      [
+        3,
+        225,
+        9
+      ],
+      [
+        0,
+        4,
+        101
+      ]
+    ]
+  },
+  "classification_report": {
+    "Baixo": {
+      "precision": 0.9827586206896551,
+      "recall": 0.95,
+      "f1-score": 0.9661016949152542,
+      "support": 180.0
+    },
+    "Medio": {
+      "precision": 0.9453781512605042,
+      "recall": 0.9493670886075949,
+      "f1-score": 0.9473684210526315,
+      "support": 237.0
+    },
+    "Alto": {
+      "precision": 0.9181818181818182,
+      "recall": 0.9619047619047619,
+      "f1-score": 0.9395348837209302,
+      "support": 105.0
+    },
+    "accuracy": 0.9521072796934866,
+    "macro avg": {
+      "precision": 0.9487728633773257,
+      "recall": 0.9537572835041189,
+      "f1-score": 0.9510016665629387,
+      "support": 522.0
+    },
+    "weighted avg": {
+      "precision": 0.9527974415363378,
+      "recall": 0.9521072796934866,
+      "f1-score": 0.9522524591281938,
+      "support": 522.0
+    }
+  },
+  "feature_importance_rf": {
+    "liq_corrente": 0.3028756830891948,
+    "div_liq_ebit": 0.2349878923475292,
+    "roe": 0.23101017774476054,
+    "margem_ebit": 0.06481539081521093,
+    "roa": 0.056726603457473546,
+    "margem_liquida": 0.037525902402364246,
+    "roic": 0.031126439722294938,
+    "pl": 0.013447133789355794,
+    "pvp": 0.010720212229025137,
+    "liq_media_diaria": 0.008602536496001165,
+    "dy": 0.008162027906789658
+  },
+  "colunas": {
+    "ticker": "TICKER",
+    "div_liq_ebit": "DIVIDA LIQUIDA / EBIT",
+    "liq_corrente": "LIQ. CORRENTE",
+    "roe": "ROE",
+    "roic": "ROIC",
+    "margem_liquida": "MARG. LIQUIDA",
+    "margem_ebit": "MARGEM EBIT",
+    "pl": "P/L",
+    "pvp": "P/VP",
+    "dy": "DY",
+    "roa": "ROA",
+    "liq_media_diaria": "LIQUIDEZ MEDIA DIARIA"
+  },
+  "feature_medianas": {
+    "div_liq_ebit": 1.9449999999999998,
+    "liq_corrente": 1.57,
+    "roe": 8.02,
+    "roic": 7.885,
+    "margem_liquida": 7.08,
+    "margem_ebit": 13.135,
+    "pl": 6.87,
+    "pvp": 1.02,
+    "dy": 5.824999999999999,
+    "roa": 2.91,
+    "liq_media_diaria": 579804.55
+  },
+  "robustez_sem_indicadores_do_rotulo": {
+    "features": [
+      "margem_ebit",
+      "pl",
+      "pvp",
+      "dy",
+      "roa",
+      "liq_media_diaria"
+    ],
+    "metricas_cv": {
+      "Random Forest": {
+        "accuracy": [
+          0.7569,
+          0.0562
+        ],
+        "precision_macro": [
+          0.7554,
+          0.0592
+        ],
+        "recall_macro": [
+          0.764,
+          0.0525
+        ],
+        "f1_macro": [
+          0.7517,
+          0.0526
+        ]
+      },
+      "SVM": {
+        "accuracy": [
+          0.6612,
+          0.0672
+        ],
+        "precision_macro": [
+          0.6621,
+          0.0671
+        ],
+        "recall_macro": [
+          0.6969,
+          0.0654
+        ],
+        "f1_macro": [
+          0.6627,
+          0.0642
+        ]
+      },
+      "KNN": {
+        "accuracy": [
+          0.7165,
+          0.0425
+        ],
+        "precision_macro": [
+          0.7275,
+          0.0469
+        ],
+        "recall_macro": [
+          0.7044,
+          0.0485
+        ],
+        "f1_macro": [
+          0.7084,
+          0.0426
+        ]
+      }
+    }
+  },
+  "config_rotulacao": {
+    "indicadores": {
+      "div_liq_ebit": {
+        "dimensao": "Endividamento",
+        "direcao": "menor_melhor",
+        "faixas": {
+          "p0_ate": 2.0,
+          "p1_ate": 4.0
+        },
+        "peso": 3,
+        "trata_negativo_caixa": true
+      },
+      "liq_corrente": {
+        "dimensao": "Liquidez",
+        "direcao": "maior_melhor",
+        "faixas": {
+          "p0_desde": 1.5,
+          "p1_desde": 1.0
+        },
+        "peso": 3
+      },
+      "roe": {
+        "dimensao": "Rentabilidade",
+        "direcao": "maior_melhor",
+        "faixas": {
+          "p0_desde": 15.0,
+          "p1_desde": 5.0
+        },
+        "peso": 1
+      },
+      "roic": {
+        "dimensao": "Rentabilidade",
+        "direcao": "maior_melhor",
+        "faixas": {
+          "p0_desde": 10.0,
+          "p1_desde": 5.0
+        },
+        "peso": 1
+      },
+      "margem_liquida": {
+        "dimensao": "Rentabilidade",
+        "direcao": "maior_melhor",
+        "faixas": {
+          "p0_desde": 10.0,
+          "p1_desde": 0.0
+        },
+        "peso": 1
+      }
+    },
+    "cortes": {
+      "baixo_ate": 5,
+      "medio_ate": 12
+    },
+    "classes": [
+      "Baixo",
+      "Medio",
+      "Alto"
+    ]
+  },
+  "janela_temporal": "Snapshot Status Invest — exercicio de 2025",
+  "concordancia_modelo_regra": 0.9521
+}

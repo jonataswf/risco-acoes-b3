@@ -1,0 +1,85 @@
+# ==========================================================================
+# Configuracao da rotulacao e do treino — TCC Classificacao de Risco B3
+# Alterar valores aqui NAO exige mexer no codigo (parametrizavel).
+# ==========================================================================
+
+dados:
+  arquivo_csv: "data/raw/statusinvest-busca-avancada.csv"
+  separador: ";"
+  decimal: ","
+  milhar: "."
+  janela_temporal: "Snapshot Status Invest — exercicio de 2025"
+  # Bancos/seguradoras caem naturalmente por nao reportarem Div.Liq/EBIT e
+  # Liquidez Corrente. Tickers adicionais a remover podem ser listados aqui.
+  remover_tickers: []
+
+# Mapeamento: nome logico interno -> nome exato da coluna no CSV
+colunas:
+  ticker: "TICKER"
+  div_liq_ebit: "DIVIDA LIQUIDA / EBIT"
+  liq_corrente: "LIQ. CORRENTE"
+  roe: "ROE"
+  roic: "ROIC"
+  margem_liquida: "MARG. LIQUIDA"
+  margem_ebit: "MARGEM EBIT"
+  pl: "P/L"
+  pvp: "P/VP"
+  dy: "DY"
+  roa: "ROA"
+  liq_media_diaria: "LIQUIDEZ MEDIA DIARIA"
+
+# ---------------- Rotulacao (pontuacao composta 0 a 18) ----------------
+rotulacao:
+  indicadores:
+    div_liq_ebit:
+      dimensao: "Endividamento"
+      direcao: "menor_melhor"
+      faixas: { p0_ate: 2.0, p1_ate: 4.0 }   # <=2 ->0 ; <=4 ->1 ; >4 ->2
+      peso: 3
+      trata_negativo_caixa: true             # negativo c/ Margem EBIT>0 = caixa liquido ->0
+    liq_corrente:
+      dimensao: "Liquidez"
+      direcao: "maior_melhor"
+      faixas: { p0_desde: 1.5, p1_desde: 1.0 } # >=1.5 ->0 ; >=1.0 ->1 ; <1 ->2
+      peso: 3
+    roe:
+      dimensao: "Rentabilidade"
+      direcao: "maior_melhor"
+      faixas: { p0_desde: 15.0, p1_desde: 5.0 }
+      peso: 1
+    roic:
+      dimensao: "Rentabilidade"
+      direcao: "maior_melhor"
+      faixas: { p0_desde: 10.0, p1_desde: 5.0 }
+      peso: 1
+    margem_liquida:
+      dimensao: "Rentabilidade"
+      direcao: "maior_melhor"
+      faixas: { p0_desde: 10.0, p1_desde: 0.0 }
+      peso: 1
+  cortes: { baixo_ate: 5, medio_ate: 12 }    # <=5 Baixo ; 6-12 Medio ; >12 Alto
+  classes: ["Baixo", "Medio", "Alto"]
+
+# ---------------- Features do modelo (os 11 indicadores do projeto) -------
+features:
+  colunas: [div_liq_ebit, liq_corrente, roe, roic, margem_liquida,
+            margem_ebit, pl, pvp, dy, roa, liq_media_diaria]
+  # true = remove do X os 5 indicadores que definem o rotulo (teste de robustez)
+  excluir_indicadores_do_rotulo: false
+  imputacao: "mediana"            # mediana global (CSV nao traz coluna de setor)
+  winsorizar: true
+  winsor_limites: [0.01, 0.99]
+
+# ---------------- Treino ----------------
+treino:
+  random_state: 42
+  k_fold: 10
+  balancear_classes: true         # class_weight='balanced' (classe Alto e minoritaria)
+  metrica_selecao: "f1_macro"
+  # Hiperparametros finais: busca em grade (k=10, F1-macro) na base completa,
+  # mesmo procedimento avaliado pela CV aninhada (src/experimentos.py).
+  # Versao dos Resultados Preliminares: RF 300 arvores; SVM C=1; KNN k=7.
+  modelos:
+    random_forest: { n_estimators: 300, max_depth: 8, min_samples_leaf: 1, max_features: null }
+    svm: { C: 100.0, kernel: "rbf", gamma: 0.01, escala: "quantis" }
+    knn: { n_neighbors: 15, weights: "distance", escala: "quantis" }

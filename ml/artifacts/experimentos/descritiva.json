@@ -1,0 +1,150 @@
+{
+  "n_csv": 616,
+  "n_base": 522,
+  "excluidas": 94,
+  "ausencia_por_indicador_do_rotulo": {
+    "DIVIDA LIQUIDA / EBIT": 64,
+    "LIQ. CORRENTE": 34,
+    "ROE": 8,
+    "ROIC": 66,
+    "MARG. LIQUIDA": 32
+  },
+  "distribuicao": {
+    "Medio": 237,
+    "Baixo": 180,
+    "Alto": 105
+  },
+  "pontuacao": {
+    "0": 43,
+    "1": 36,
+    "2": 15,
+    "3": 38,
+    "4": 33,
+    "5": 15,
+    "6": 32,
+    "7": 30,
+    "8": 26,
+    "9": 44,
+    "10": 51,
+    "11": 30,
+    "12": 24,
+    "13": 7,
+    "14": 14,
+    "15": 22,
+    "16": 19,
+    "17": 5,
+    "18": 38
+  },
+  "indicadores": [
+    {
+      "indicador": "div_liq_ebit",
+      "ausentes_csv": 64,
+      "ausentes_base": 0,
+      "p25": -0.4175,
+      "mediana": 1.9449999999999998,
+      "p75": 4.217499999999999,
+      "min": -217.13,
+      "max": 306.49
+    },
+    {
+      "indicador": "liq_corrente",
+      "ausentes_csv": 34,
+      "ausentes_base": 0,
+      "p25": 1.03,
+      "mediana": 1.57,
+      "p75": 2.45,
+      "min": 0.0,
+      "max": 58.78
+    },
+    {
+      "indicador": "roe",
+      "ausentes_csv": 8,
+      "ausentes_base": 0,
+      "p25": -6.005000000000001,
+      "mediana": 8.02,
+      "p75": 17.24,
+      "min": -33566.97,
+      "max": 269.12
+    },
+    {
+      "indicador": "roic",
+      "ausentes_csv": 66,
+      "ausentes_base": 0,
+      "p25": 0.8075,
+      "mediana": 7.885,
+      "p75": 13.0675,
+      "min": -8235.54,
+      "max": 2660.36
+    },
+    {
+      "indicador": "margem_liquida",
+      "ausentes_csv": 32,
+      "ausentes_base": 0,
+      "p25": -0.375,
+      "mediana": 7.08,
+      "p75": 16.42,
+      "min": -18860.61,
+      "max": 13896.67
+    },
+    {
+      "indicador": "margem_ebit",
+      "ausentes_csv": 32,
+      "ausentes_base": 0,
+      "p25": 3.4125,
+      "mediana": 13.135,
+      "p75": 22.335,
+      "min": -18852.94,
+      "max": 6032.01
+    },
+    {
+      "indicador": "pl",
+      "ausentes_csv": 4,
+      "ausentes_base": 1,
+      "p25": -0.02,
+      "mediana": 6.87,
+      "p75": 14.49,
+      "min": -57532.08,
+      "max": 820053.18
+    },
+    {
+      "indicador": "pvp",
+      "ausentes_csv": 9,
+      "ausentes_base": 1,
+      "p25": 0.35,
+      "mediana": 1.02,
+      "p75": 1.9,
+      "min": -469291.5,
+      "max": 4180.94
+    },
+    {
+      "indicador": "dy",
+      "ausentes_csv": 328,
+      "ausentes_base": 280,
+      "p25": 3.545,
+      "mediana": 5.824999999999999,
+      "p75": 10.56,
+      "min": 0.01,
+      "max": 46.99
+    },
+    {
+      "indicador": "roa",
+      "ausentes_csv": 8,
+      "ausentes_base": 0,
+      "p25": -0.6174999999999999,
+      "mediana": 2.91,
+      "p75": 7.43,
+      "min": -6030.26,
+      "max": 1669.02
+    },
+    {
+      "indicador": "liq_media_diaria",
+      "ausentes_csv": 148,
+      "ausentes_base": 109,
+      "p25": 17314.22,
+      "mediana": 579804.55,
+      "p75": 25552212.86,
+      "min": 0.0,
+      "max": 2127524686.59
+    }
+  ]
+}

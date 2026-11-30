@@ -1,0 +1,25 @@
+# Sobe a aplicacao completa: backend (FastAPI) + frontend (React/nginx).
+# O modelo treinado (ml/artifacts) e a base rotulada (data/processed) ja vem
+# no repositorio; o pipeline de ML so precisa rodar para treinar de novo.
+# Comando:  docker compose up --build
+services:
+  backend:
+    build: ./backend
+    container_name: risco-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./ml/artifacts:/app/ml/artifacts:ro      # modelo + metadata
+      - ./data/processed:/app/data/processed:ro  # base rotulada
+    environment:
+      - MODEL_DIR=/app/ml/artifacts
+      - PROCESSED_DIR=/app/data/processed
+      - CORS_ORIGINS=http://localhost:5173,http://localhost
+
+  frontend:
+    build: ./frontend
+    container_name: risco-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend

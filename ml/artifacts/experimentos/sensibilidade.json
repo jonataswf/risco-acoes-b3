@@ -1,0 +1,137 @@
+{
+  "esquema": "10 particoes x 3 repeticoes",
+  "cenarios": [
+    {
+      "cenario": "Base",
+      "distribuicao": {
+        "Baixo": 180,
+        "Medio": 237,
+        "Alto": 105
+      },
+      "kappa_vs_base": 1.0,
+      "mudaram_de_classe": 0,
+      "Random Forest": {
+        "accuracy": 0.9477140783744555,
+        "f1_macro": 0.946419254391573
+      },
+      "SVM": {
+        "accuracy": 0.8807571359458153,
+        "f1_macro": 0.879522194237053
+      },
+      "KNN": {
+        "accuracy": 0.8436260280599903,
+        "f1_macro": 0.8427667484150938
+      }
+    },
+    {
+      "cenario": "Cortes 1 ponto abaixo",
+      "distribuicao": {
+        "Baixo": 165,
+        "Medio": 228,
+        "Alto": 129
+      },
+      "kappa_vs_base": 0.8838033595315149,
+      "mudaram_de_classe": 39,
+      "Random Forest": {
+        "accuracy": 0.9188800193517175,
+        "f1_macro": 0.918103528658018
+      },
+      "SVM": {
+        "accuracy": 0.8588171262699565,
+        "f1_macro": 0.8601884119377011
+      },
+      "KNN": {
+        "accuracy": 0.8377842283502661,
+        "f1_macro": 0.8383372491820872
+      }
+    },
+    {
+      "cenario": "Cortes 1 ponto acima",
+      "distribuicao": {
+        "Baixo": 212,
+        "Medio": 212,
+        "Alto": 98
+      },
+      "kappa_vs_base": 0.8828586224754014,
+      "mudaram_de_classe": 39,
+      "Random Forest": {
+        "accuracy": 0.9278543783260764,
+        "f1_macro": 0.9256495051992993
+      },
+      "SVM": {
+        "accuracy": 0.8466981132075472,
+        "f1_macro": 0.8493571350269712
+      },
+      "KNN": {
+        "accuracy": 0.8147798742138366,
+        "f1_macro": 0.810597354949905
+      }
+    },
+    {
+      "cenario": "Faixas 20% mais rigidas",
+      "distribuicao": {
+        "Baixo": 137,
+        "Medio": 239,
+        "Alto": 146
+      },
+      "kappa_vs_base": 0.7506525410717028,
+      "mudaram_de_classe": 84,
+      "Random Forest": {
+        "accuracy": 0.935437832607644,
+        "f1_macro": 0.9371747767036801
+      },
+      "SVM": {
+        "accuracy": 0.856253023705854,
+        "f1_macro": 0.8598735235708176
+      },
+      "KNN": {
+        "accuracy": 0.8179850024189647,
+        "f1_macro": 0.8183735794299755
+      }
+    },
+    {
+      "cenario": "Faixas 20% mais brandas",
+      "distribuicao": {
+        "Baixo": 242,
+        "Medio": 199,
+        "Alto": 81
+      },
+      "kappa_vs_base": 0.7408920903172185,
+      "mudaram_de_classe": 86,
+      "Random Forest": {
+        "accuracy": 0.9234276729559748,
+        "f1_macro": 0.9199239059465031
+      },
+      "SVM": {
+        "accuracy": 0.8690977261731979,
+        "f1_macro": 0.8633363089366549
+      },
+      "KNN": {
+        "accuracy": 0.8333575229801646,
+        "f1_macro": 0.8269078815954747
+      }
+    },
+    {
+      "cenario": "Pesos iguais",
+      "distribuicao": {
+        "Baixo": 201,
+        "Medio": 220,
+        "Alto": 101
+      },
+      "kappa_vs_base": 0.7323215736435449,
+      "mudaram_de_classe": 89,
+      "Random Forest": {
+        "accuracy": 0.9215166908563135,
+        "f1_macro": 0.916938852010256
+      },
+      "SVM": {
+        "accuracy": 0.8698234155781326,
+        "f1_macro": 0.8589893110191648
+      },
+      "KNN": {
+        "accuracy": 0.863993710691824,
+        "f1_macro": 0.859661384577301
+      }
+    }
+  ]
+}

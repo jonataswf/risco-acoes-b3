@@ -1,0 +1,4 @@
+# Dependencias extras para rodar os testes (python -m pytest)
+-r requirements.txt
+pytest
+httpx

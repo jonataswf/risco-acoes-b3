@@ -1,0 +1,28 @@
+digraph G {
+  graph [rankdir=TB, fontname="Liberation Sans", fontsize=10, nodesep=0.28, ranksep=0.32, pad=0.1, bgcolor="white", newrank=true];
+  node  [shape=box, style="rounded", fontname="Liberation Sans", fontsize=10, color="black", penwidth=1.1, margin="0.08,0.05"];
+  edge  [color="black", penwidth=1.1, arrowsize=0.6, fontname="Liberation Sans", fontsize=9];
+
+  csv [label="Extrato do Status Invest (arquivo CSV com 616 ações e 11 indicadores)"];
+  subgraph cluster_ml {
+    label="Camada 1: dados e modelos (Python, pandas e scikit-learn)"; labeljust="l"; style="rounded,dashed"; color="black";
+    rot [label="Rotulação\n(pontuação 0 a 18)"];
+    pre [label="Pré-processamento\n(mediana e\nwinsorização)"];
+    trn [label="Treino e avaliação\n(RF, SVM e KNN)"];
+    art [label="Modelo final\n(model.joblib e\nmetadata.json)", style="rounded,bold"];
+    {rank=same; rot; pre; trn; art;}
+    rot -> pre -> trn -> art;
+  }
+  subgraph cluster_app {
+    label="Contêineres Docker"; labeljust="l"; style="rounded,dashed"; color="black";
+    api [label="Camada 2: API REST (FastAPI)\n/health, /modelo, /acoes, /classificar"];
+    web [label="Camada 3: painel web\n(React)"];
+    {rank=same; api; web;}
+    api -> web [label=" JSON ", dir=both];
+  }
+  inv [label="Investidor\npessoa física", shape=plaintext];
+  {rank=same; api; web; inv;}
+  csv -> rot;
+  art -> api [label=" carrega o modelo"];
+  web -> inv [dir=both];
+}

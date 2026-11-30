@@ -1,0 +1,245 @@
+{
+  "erros_total": 23,
+  "acoes_total": 522,
+  "acoes_ate_1_ponto": 185,
+  "erros_ate_1_ponto": 15,
+  "acoes_ate_2_pontos": 322,
+  "erros_ate_2_pontos": 20,
+  "por_pontuacao": [
+    {
+      "pontuacao": 0,
+      "acoes": 43,
+      "erros": 0
+    },
+    {
+      "pontuacao": 1,
+      "acoes": 36,
+      "erros": 0
+    },
+    {
+      "pontuacao": 2,
+      "acoes": 15,
+      "erros": 0
+    },
+    {
+      "pontuacao": 3,
+      "acoes": 38,
+      "erros": 0
+    },
+    {
+      "pontuacao": 4,
+      "acoes": 33,
+      "erros": 3
+    },
+    {
+      "pontuacao": 5,
+      "acoes": 15,
+      "erros": 5
+    },
+    {
+      "pontuacao": 6,
+      "acoes": 32,
+      "erros": 0
+    },
+    {
+      "pontuacao": 7,
+      "acoes": 30,
+      "erros": 1
+    },
+    {
+      "pontuacao": 8,
+      "acoes": 26,
+      "erros": 1
+    },
+    {
+      "pontuacao": 9,
+      "acoes": 44,
+      "erros": 2
+    },
+    {
+      "pontuacao": 10,
+      "acoes": 51,
+      "erros": 4
+    },
+    {
+      "pontuacao": 11,
+      "acoes": 30,
+      "erros": 1
+    },
+    {
+      "pontuacao": 12,
+      "acoes": 24,
+      "erros": 2
+    },
+    {
+      "pontuacao": 13,
+      "acoes": 7,
+      "erros": 1
+    },
+    {
+      "pontuacao": 14,
+      "acoes": 14,
+      "erros": 2
+    },
+    {
+      "pontuacao": 15,
+      "acoes": 22,
+      "erros": 0
+    },
+    {
+      "pontuacao": 16,
+      "acoes": 19,
+      "erros": 1
+    },
+    {
+      "pontuacao": 17,
+      "acoes": 5,
+      "erros": 0
+    },
+    {
+      "pontuacao": 18,
+      "acoes": 38,
+      "erros": 0
+    }
+  ],
+  "erros": [
+    {
+      "TICKER": "AALR3",
+      "score_risco": 11,
+      "classe_risco": "Medio",
+      "previsto": "Alto"
+    },
+    {
+      "TICKER": "ADHM3",
+      "score_risco": 10,
+      "classe_risco": "Medio",
+      "previsto": "Alto"
+    },
+    {
+      "TICKER": "APER3",
+      "score_risco": 12,
+      "classe_risco": "Medio",
+      "previsto": "Alto"
+    },
+    {
+      "TICKER": "BRPR3",
+      "score_risco": 9,
+      "classe_risco": "Medio",
+      "previsto": "Alto"
+    },
+    {
+      "TICKER": "BSEV3",
+      "score_risco": 12,
+      "classe_risco": "Medio",
+      "previsto": "Alto"
+    },
+    {
+      "TICKER": "CVCB3",
+      "score_risco": 10,
+      "classe_risco": "Medio",
+      "previsto": "Alto"
+    },
+    {
+      "TICKER": "FLRY3",
+      "score_risco": 5,
+      "classe_risco": "Baixo",
+      "previsto": "Medio"
+    },
+    {
+      "TICKER": "G2DI33",
+      "score_risco": 10,
+      "classe_risco": "Medio",
+      "previsto": "Alto"
+    },
+    {
+      "TICKER": "GPIV33",
+      "score_risco": 4,
+      "classe_risco": "Baixo",
+      "previsto": "Medio"
+    },
+    {
+      "TICKER": "JBSS3",
+      "score_risco": 4,
+      "classe_risco": "Baixo",
+      "previsto": "Medio"
+    },
+    {
+      "TICKER": "LIGT3",
+      "score_risco": 16,
+      "classe_risco": "Alto",
+      "previsto": "Medio"
+    },
+    {
+      "TICKER": "MOVI3",
+      "score_risco": 14,
+      "classe_risco": "Alto",
+      "previsto": "Medio"
+    },
+    {
+      "TICKER": "OMGE3",
+      "score_risco": 13,
+      "classe_risco": "Alto",
+      "previsto": "Medio"
+    },
+    {
+      "TICKER": "PETZ3",
+      "score_risco": 4,
+      "classe_risco": "Baixo",
+      "previsto": "Medio"
+    },
+    {
+      "TICKER": "PFRM3",
+      "score_risco": 5,
+      "classe_risco": "Baixo",
+      "previsto": "Medio"
+    },
+    {
+      "TICKER": "QUAL3",
+      "score_risco": 14,
+      "classe_risco": "Alto",
+      "previsto": "Medio"
+    },
+    {
+      "TICKER": "RAIL3",
+      "score_risco": 5,
+      "classe_risco": "Baixo",
+      "previsto": "Medio"
+    },
+    {
+      "TICKER": "RPMG3",
+      "score_risco": 10,
+      "classe_risco": "Medio",
+      "previsto": "Alto"
+    },
+    {
+      "TICKER": "SHOW3",
+      "score_risco": 9,
+      "classe_risco": "Medio",
+      "previsto": "Alto"
+    },
+    {
+      "TICKER": "SLCE3",
+      "score_risco": 5,
+      "classe_risco": "Baixo",
+      "previsto": "Medio"
+    },
+    {
+      "TICKER": "SOMA3",
+      "score_risco": 8,
+      "classe_risco": "Medio",
+      "previsto": "Baixo"
+    },
+    {
+      "TICKER": "VALE3",
+      "score_risco": 7,
+      "classe_risco": "Medio",
+      "previsto": "Baixo"
+    },
+    {
+      "TICKER": "WDCN3",
+      "score_risco": 5,
+      "classe_risco": "Baixo",
+      "previsto": "Medio"
+    }
+  ]
+}
