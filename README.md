@@ -80,13 +80,20 @@ O modelo treinado e a base rotulada já estão no repositório; não é preciso 
 
 ### Opção 2: sem Docker
 
-Pré-requisitos: Python 3.11 ou superior e Node.js 20 ou superior.
+Pré-requisitos: Python 3.11 a 3.14 e Node.js 20 ou superior. O Python 3.15 ainda não é
+suportado, porque as versões do scikit-learn e do pandas usadas no modelo não têm
+instalador para ele.
+
+No Windows, se houver mais de uma versão do Python instalada, crie cada ambiente com a
+versão escolhida, por exemplo `py -3.14 -m venv .venv`. Para ativar, use
+`.venv\Scripts\activate` no cmd ou no PowerShell e `source .venv/Scripts/activate` no
+Git Bash.
 
 API, no primeiro terminal:
 
 ```bash
 cd backend
-python -m venv .venv
+python -m venv .venv             # Windows: py -3.14 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 uvicorn app.main:app --reload
@@ -107,7 +114,7 @@ porta 8000.
 
 ```bash
 cd ml
-python -m venv .venv
+python -m venv .venv             # Windows: py -3.14 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python -m src.pipeline
@@ -115,9 +122,25 @@ python -m src.pipeline
 
 Leva menos de um minuto e regenera `data/processed/acoes_rotuladas.csv` e
 `ml/artifacts/` (modelo, `metadata.json` e gráficos). Com os dados do repositório, o
-resultado é idêntico ao modelo versionado. Para usar dados novos, substitua
-`data/raw/statusinvest-busca-avancada.csv` por um novo extrato do Status Invest, rode o
-pipeline e reinicie a API.
+resultado é idêntico ao modelo versionado.
+
+### Usar um extrato novo do Status Invest
+
+1. Exporte o CSV da busca avançada de ações do Status Invest e salve por cima de
+   `data/raw/statusinvest-busca-avancada.csv`, com o mesmo nome e as mesmas colunas.
+2. Rode o pipeline, como acima, ou pelo próprio Docker, sem instalar o Python. Na pasta
+   do projeto (no Windows, use o PowerShell):
+
+   ```bash
+   docker run --rm -v "${PWD}:/projeto" -w /projeto/ml python:3.11-slim sh -c "pip install -q -r requirements.txt && python -m src.pipeline"
+   ```
+
+3. Reinicie a API para ela carregar o modelo novo: `docker compose restart backend` com
+   Docker, ou pare e rode o `uvicorn` de novo sem Docker. O painel não precisa ser
+   refeito.
+
+Para voltar aos dados e ao modelo do TCC, rode `git restore data ml/artifacts` e reinicie
+a API.
 
 ## Reproduzir os experimentos do TCC (opcional)
 
@@ -140,12 +163,18 @@ trabalho.
 
 ## Testes
 
+Com o ambiente de cada pasta ativado (veja a Opção 2). A ordem não importa: os testes do
+`ml` verificam a regra de rotulação, e os do `backend` usam o modelo que já está no
+repositório.
+
 ```bash
 # na pasta ml/
+cd ml
 pip install -r requirements-dev.txt
 python -m pytest
 
 # na pasta backend/
+cd backend
 pip install -r requirements-dev.txt
 python -m pytest
 ```
