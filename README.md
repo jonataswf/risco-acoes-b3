@@ -82,24 +82,29 @@ O modelo treinado e a base rotulada já estão no repositório; não é preciso 
 
 Pré-requisitos: Python 3.11 a 3.14 e Node.js 20 ou superior. O Python 3.15 ainda não é
 suportado, porque as versões do scikit-learn e do pandas usadas no modelo não têm
-instalador para ele.
+instalador para ele. Nos comandos para Windows, troque `3.14` pela versão instalada, se
+for outra.
 
-No Windows, se houver mais de uma versão do Python instalada, crie cada ambiente com a
-versão escolhida, por exemplo `py -3.14 -m venv .venv`. Para ativar, use
-`.venv\Scripts\activate` no cmd ou no PowerShell e `source .venv/Scripts/activate` no
-Git Bash.
-
-API, no primeiro terminal:
+API, no primeiro terminal. Linux e macOS:
 
 ```bash
 cd backend
-python -m venv .venv             # Windows: py -3.14 -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-Painel, no segundo terminal:
+Windows (PowerShell ou Git Bash):
+
+```powershell
+cd backend
+py -3.14 -m venv .venv
+.venv/Scripts/python -m pip install -r requirements.txt
+.venv/Scripts/python -m uvicorn app.main:app --reload
+```
+
+Painel, no segundo terminal, em qualquer sistema:
 
 ```bash
 cd frontend
@@ -112,17 +117,29 @@ porta 8000.
 
 ## Treinar de novo (opcional)
 
+Linux e macOS:
+
 ```bash
 cd ml
-python -m venv .venv             # Windows: py -3.14 -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 python -m src.pipeline
 ```
 
+Windows (PowerShell ou Git Bash):
+
+```powershell
+cd ml
+py -3.14 -m venv .venv
+.venv/Scripts/python -m pip install -r requirements.txt
+.venv/Scripts/python -m src.pipeline
+```
+
 Leva menos de um minuto e regenera `data/processed/acoes_rotuladas.csv` e
 `ml/artifacts/` (modelo, `metadata.json` e gráficos). Com os dados do repositório, o
-resultado é idêntico ao modelo versionado.
+modelo, o `metadata.json` e a base rotulada saem idênticos aos versionados; só os
+gráficos PNG podem mudar, conforme a versão do matplotlib.
 
 ### Usar um extrato novo do Status Invest
 
@@ -144,40 +161,70 @@ a API.
 
 ## Reproduzir os experimentos do TCC (opcional)
 
-Dentro de `ml/`, com o ambiente ativado:
+Na pasta `ml/`, depois de criar o ambiente como em "Treinar de novo". Pode levar uns 20
+minutos. As quatro primeiras linhas rodam a validação cruzada aninhada (cinco repetições
+de cada grupo de modelos), a quinta faz a consolidação e as análises complementares, e a
+última gera as figuras.
+
+Linux e macOS, com o ambiente ativado:
 
 ```bash
-# validação cruzada aninhada: 5 repetições de cada grupo (rf, svm, knn e ref)
 python -m src.experimentos aninhada_rf_0 aninhada_rf_1 aninhada_rf_2 aninhada_rf_3 aninhada_rf_4
-# repita com aninhada_svm_*, aninhada_knn_* e aninhada_ref_*
-
-# consolidação e análises complementares
+python -m src.experimentos aninhada_svm_0 aninhada_svm_1 aninhada_svm_2 aninhada_svm_3 aninhada_svm_4
+python -m src.experimentos aninhada_knn_0 aninhada_knn_1 aninhada_knn_2 aninhada_knn_3 aninhada_knn_4
+python -m src.experimentos aninhada_ref_0 aninhada_ref_1 aninhada_ref_2 aninhada_ref_3 aninhada_ref_4
 python -m src.experimentos
-
-# figuras
 python -m src.figuras_tcc
 ```
 
+Windows (PowerShell ou Git Bash):
+
+```powershell
+.venv/Scripts/python -m src.experimentos aninhada_rf_0 aninhada_rf_1 aninhada_rf_2 aninhada_rf_3 aninhada_rf_4
+.venv/Scripts/python -m src.experimentos aninhada_svm_0 aninhada_svm_1 aninhada_svm_2 aninhada_svm_3 aninhada_svm_4
+.venv/Scripts/python -m src.experimentos aninhada_knn_0 aninhada_knn_1 aninhada_knn_2 aninhada_knn_3 aninhada_knn_4
+.venv/Scripts/python -m src.experimentos aninhada_ref_0 aninhada_ref_1 aninhada_ref_2 aninhada_ref_3 aninhada_ref_4
+.venv/Scripts/python -m src.experimentos
+.venv/Scripts/python -m src.figuras_tcc
+```
+
 Os resultados ficam em `ml/artifacts/experimentos/`, que já traz as saídas usadas no
-trabalho.
+trabalho. Os números saem idênticos aos do TCC; mudam só os bytes das figuras e um campo
+de controle (`repeticao`) nos arquivos `aninhada_*_r0.json`. Para voltar ao estado do
+repositório, rode `git restore ml/artifacts`.
 
 ## Testes
 
-Com o ambiente de cada pasta ativado (veja a Opção 2). A ordem não importa: os testes do
-`ml` verificam a regra de rotulação, e os do `backend` usam o modelo que já está no
-repositório.
+A ordem não importa: os testes do `ml` verificam a regra de rotulação, e os do `backend`
+usam o modelo que já está no repositório. A partir da raiz do projeto, Linux e macOS:
 
 ```bash
-# na pasta ml/
 cd ml
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements-dev.txt
 python -m pytest
-
-# na pasta backend/
-cd backend
+cd ../backend
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements-dev.txt
 python -m pytest
 ```
+
+Windows (PowerShell ou Git Bash):
+
+```powershell
+cd ml
+py -3.14 -m venv .venv
+.venv/Scripts/python -m pip install -r requirements-dev.txt
+.venv/Scripts/python -m pytest
+cd ../backend
+py -3.14 -m venv .venv
+.venv/Scripts/python -m pip install -r requirements-dev.txt
+.venv/Scripts/python -m pytest
+```
+
+Se o ambiente da pasta já existir, pode pular a linha do `venv`.
 
 ## Rotas da API
 
